@@ -36,10 +36,8 @@ const NAV_LINKS = [
     label: 'History',
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3"/>
-        <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3"/>
-        <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3"/>
-        <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3"/>
+        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.3"/>
+        <path d="M8 5v3.5l2.5 1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
   },
@@ -59,8 +57,10 @@ const NAV_LINKS = [
     label: 'Settings',
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <circle cx="8" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.3"/>
-        <path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M2.93 13.07l1.41-1.41M11.66 4.34l1.41-1.41" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+        <path d="M2 4.5h4M8 4.5h6M2 8h6M10 8h4M2 11.5h4M8 11.5h6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+        <circle cx="7" cy="4.5" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
+        <circle cx="9" cy="8" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
+        <circle cx="7" cy="11.5" r="1.5" stroke="currentColor" strokeWidth="1.3"/>
       </svg>
     ),
   },
