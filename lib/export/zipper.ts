@@ -1,20 +1,11 @@
-import archiver from 'archiver';
+import { zipSync } from 'fflate';
 
 export type ExportFile = { path: string; buffer: Buffer };
 
-export function createZip(files: ExportFile[]): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    const archive = archiver('zip', { zlib: { level: 9 } });
-    const chunks: Buffer[] = [];
-
-    archive.on('data', (chunk: Buffer) => chunks.push(chunk));
-    archive.on('end', () => resolve(Buffer.concat(chunks)));
-    archive.on('error', reject);
-
-    for (const file of files) {
-      archive.append(file.buffer, { name: file.path });
-    }
-
-    archive.finalize();
-  });
+export function createZip(files: ExportFile[]): Buffer {
+  const entries: Record<string, Uint8Array> = {};
+  for (const file of files) {
+    entries[file.path] = new Uint8Array(file.buffer);
+  }
+  return Buffer.from(zipSync(entries, { level: 9 }));
 }
