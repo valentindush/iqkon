@@ -7,12 +7,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const balance = await getBalance(user.id);
 
   return (
-    <div className="h-dvh flex overflow-hidden">
+    <div className="min-h-dvh lg:pl-55">
       <AppSidebar
         user={{ name: user.name, email: user.email, image: user.image ?? null }}
         balance={balance}
       />
-      <main className="flex-1 min-w-0 flex flex-col bg-background overflow-y-auto pt-14 lg:pt-0">
+      <main className="flex flex-col bg-background pt-14 lg:pt-0 min-h-dvh">
         {children}
       </main>
     </div>

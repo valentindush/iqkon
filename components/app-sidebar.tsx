@@ -72,7 +72,7 @@ export function AppSidebar({ user, balance }: AppSidebarProps) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex flex-col w-55 shrink-0 border-r border-border bg-card h-full overflow-y-auto">
+      <aside className="hidden lg:flex flex-col w-55 fixed left-0 top-0 bottom-0 border-r border-border bg-card z-30 overflow-y-auto">
         <SidebarContent user={user} balance={balance} />
       </aside>
 
