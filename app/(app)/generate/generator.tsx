@@ -88,7 +88,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
   const [description, setDescription] = useState('');
   const [logoType, setLogoType] = useState<LogoType>('icon_mark');
   const [style, setStyle] = useState<LogoStyle>('minimal');
-  const [primaryColor, setPrimaryColor] = useState('#4f46e5');
+  const [primaryColor, setPrimaryColor] = useState('#059669');
   const [secondaryColor, setSecondaryColor] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -184,7 +184,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                   value={appName}
                   onChange={(e) => setAppName(e.target.value)}
                   placeholder="Vault, Nexus, Forge…"
-                  className="h-9 text-sm border-zinc-200 focus-visible:border-[#4f46e5] focus-visible:ring-[#4f46e5]/20"
+                  className="h-9 text-sm border-zinc-200 focus-visible:border-[#059669] focus-visible:ring-[#059669]/20"
                 />
                 {errors.appName && <p className="text-xs text-red-500">{errors.appName}</p>}
               </div>
@@ -197,7 +197,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="API monitoring for backend developers"
                   rows={2}
-                  className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5] resize-none transition-colors"
+                  className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669] resize-none transition-colors"
                 />
                 {errors.description && <p className="text-xs text-red-500">{errors.description}</p>}
               </div>
@@ -213,7 +213,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                       className={cn(
                         'flex flex-col items-center gap-1.5 rounded-lg border py-3 px-1 text-center transition-all',
                         logoType === t.value
-                          ? 'border-[#4f46e5] bg-[#eef2ff] text-[#4f46e5]'
+                          ? 'border-[#059669] bg-[#ecfdf5] text-[#059669]'
                           : 'border-zinc-200 bg-white text-zinc-400 hover:border-zinc-300 hover:text-zinc-600'
                       )}
                     >
@@ -235,7 +235,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                       className={cn(
                         'px-3 py-1.5 rounded-full border text-xs font-medium transition-all',
                         style === s.value
-                          ? 'border-[#4f46e5] bg-[#4f46e5] text-white'
+                          ? 'border-[#059669] bg-[#059669] text-white'
                           : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300'
                       )}
                     >
@@ -265,7 +265,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
           </div>
 
           {/* Right panel empty state */}
-          <div className="hidden lg:flex items-center justify-center rounded-2xl border border-dashed border-zinc-200 min-h-105 bg-zinc-50/50">
+          <div className="hidden lg:flex items-center justify-center rounded-2xl border border-dashed border-zinc-200 min-h-105 bg-secondary/40">
             <div className="text-center space-y-2.5">
               <div className="mx-auto w-12 h-12 rounded-2xl border-2 border-dashed border-zinc-200 flex items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-zinc-300">
@@ -288,7 +288,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
           <div className="space-y-5 text-center">
             <div className="mx-auto w-12 h-12 relative">
               <div className="absolute inset-0 rounded-full border-2 border-zinc-100" />
-              <div className="absolute inset-0 rounded-full border-2 border-t-[#4f46e5] animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-t-[#059669] animate-spin" />
             </div>
             <div className="space-y-1.5">
               <p className="text-sm font-medium text-zinc-900">{STEPS[stepIdx]}</p>
@@ -301,7 +301,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
             {STEPS.map((_, i) => (
               <div
                 key={i}
-                className={cn('h-1 rounded-full transition-all duration-500', i <= stepIdx ? 'w-6 bg-[#4f46e5]' : 'w-1.5 bg-zinc-200')}
+                className={cn('h-1 rounded-full transition-all duration-500', i <= stepIdx ? 'w-6 bg-[#059669]' : 'w-1.5 bg-zinc-200')}
               />
             ))}
           </div>
@@ -341,7 +341,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                   className={cn(
                     'group relative aspect-square rounded-xl border-2 bg-white p-5 transition-all duration-150',
                     selectedId === v.id
-                      ? 'border-[#4f46e5] shadow-[0_0_0_3px_rgba(79,70,229,0.12)]'
+                      ? 'border-[#059669] shadow-[0_0_0_3px_rgba(5,150,105,0.12)]'
                       : 'border-zinc-200 hover:border-zinc-300 hover:shadow-sm'
                   )}
                 >
@@ -349,7 +349,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                     V{i + 1}
                   </span>
                   {selectedId === v.id && (
-                    <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#4f46e5] flex items-center justify-center">
+                    <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#059669] flex items-center justify-center">
                       <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                         <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
@@ -420,7 +420,7 @@ function ColorField({ label, value, onChange, required, placeholder }: {
   return (
     <div className="space-y-1.5">
       <span className="text-[11px] text-zinc-500">{label}{required && <span className="text-red-400"> *</span>}</span>
-      <div className="flex items-center gap-2 h-9 rounded-md border border-zinc-200 bg-white px-2 focus-within:ring-2 focus-within:ring-[#4f46e5]/20 focus-within:border-[#4f46e5] transition-all">
+      <div className="flex items-center gap-2 h-9 rounded-md border border-zinc-200 bg-white px-2 focus-within:ring-2 focus-within:ring-[#059669]/20 focus-within:border-[#059669] transition-all">
         <input
           type="color"
           value={value || '#ffffff'}
@@ -431,7 +431,7 @@ function ColorField({ label, value, onChange, required, placeholder }: {
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder ?? '#4f46e5'}
+          placeholder={placeholder ?? '#059669'}
           maxLength={7}
           className="flex-1 text-xs font-mono bg-transparent outline-none text-zinc-700 placeholder:text-zinc-300 min-w-0"
         />

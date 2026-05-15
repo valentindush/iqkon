@@ -33,7 +33,7 @@ export default async function HistoryPage() {
           <p className="text-sm text-zinc-400">No generations yet</p>
           <Link
             href="/generate"
-            className="text-sm font-medium text-[#4f46e5] hover:underline underline-offset-2"
+            className="text-sm font-medium text-[#059669] hover:underline underline-offset-2"
           >
             Make your first logo →
           </Link>

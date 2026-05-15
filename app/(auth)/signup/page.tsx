@@ -11,7 +11,7 @@ export default function SignupPage() {
     <div className="space-y-8">
       <div className="space-y-1.5">
         <Link href="/" className="flex lg:hidden items-center gap-2 mb-8 group">
-          <span className="w-6 h-6 rounded-md bg-[#4f46e5] flex items-center justify-center text-white text-[10px] font-bold">
+          <span className="w-6 h-6 rounded-md bg-[#059669] flex items-center justify-center text-white text-[10px] font-bold">
             iq
           </span>
           <span className="text-sm font-semibold text-zinc-900 group-hover:text-zinc-700 transition-colors">
@@ -32,7 +32,7 @@ export default function SignupPage() {
         Already have an account?{' '}
         <Link
           href="/login"
-          className="font-medium text-zinc-900 hover:text-[#4f46e5] transition-colors"
+          className="font-medium text-zinc-900 hover:text-[#059669] transition-colors"
         >
           Sign in
         </Link>

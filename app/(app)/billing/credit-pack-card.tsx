@@ -37,11 +37,11 @@ export function CreditPackCard({ pack }: { pack: Pack }) {
     <div className={cn(
       'relative flex flex-col rounded-xl border bg-white p-5 transition-all',
       pack.popular
-        ? 'border-[#4f46e5] shadow-[0_0_0_1px_rgba(79,70,229,0.3)]'
+        ? 'border-[#059669] shadow-[0_0_0_1px_rgba(5,150,105,0.3)]'
         : 'border-zinc-200 hover:border-zinc-300'
     )}>
       {pack.popular && (
-        <span className="absolute -top-2.5 left-4 px-2.5 py-0.5 rounded-full bg-[#4f46e5] text-white text-[10px] font-semibold tracking-wide">
+        <span className="absolute -top-2.5 left-4 px-2.5 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-semibold tracking-wide">
           MOST POPULAR
         </span>
       )}
@@ -66,7 +66,7 @@ export function CreditPackCard({ pack }: { pack: Pack }) {
         className={cn(
           'mt-5 w-full h-9 rounded-lg text-sm font-medium transition-all active:scale-[0.98] disabled:opacity-50',
           pack.popular
-            ? 'bg-[#4f46e5] hover:bg-indigo-600 text-white'
+            ? 'bg-[#059669] hover:bg-emerald-700 text-white'
             : 'bg-zinc-900 hover:bg-zinc-700 text-white'
         )}
       >

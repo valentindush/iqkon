@@ -32,28 +32,40 @@
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #0c0c0e;
-  --card: #ffffff;
-  --card-foreground: #0c0c0e;
-  --popover: #ffffff;
-  --popover-foreground: #0c0c0e;
-  --primary: #0c0c0e;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #0c0c0e;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #0c0c0e;
+  /* Surfaces — emerald-tinted off-white, not pure grey */
+  --background: oklch(0.975 0.008 162);   /* warm green off-white */
+  --card: oklch(0.995 0.004 162);         /* near-white with green whisper */
+  --popover: oklch(0.995 0.004 162);
+
+  /* Text */
+  --foreground: oklch(0.16 0.025 165);    /* dark green-black */
+  --card-foreground: oklch(0.16 0.025 165);
+  --popover-foreground: oklch(0.16 0.025 165);
+
+  /* Primary action (buttons) — near-black, not pure black */
+  --primary: oklch(0.16 0.025 165);
+  --primary-foreground: oklch(0.975 0.008 162);
+
+  /* Secondary / muted surfaces */
+  --secondary: oklch(0.945 0.012 162);
+  --secondary-foreground: oklch(0.16 0.025 165);
+  --muted: oklch(0.945 0.012 162);
+  --muted-foreground: oklch(0.52 0.04 162);   /* muted green-grey text */
+  --accent: oklch(0.945 0.012 162);
+  --accent-foreground: oklch(0.16 0.025 165);
+
+  /* Borders — green-tinted, not pure zinc */
+  --border: oklch(0.89 0.018 162);
+  --input: oklch(0.89 0.018 162);
+  --ring: oklch(0.65 0.12 162);               /* emerald focus ring */
+
   --destructive: #dc2626;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #a1a1aa;
   --radius: 0.5rem;
-  /* iqkon brand accent — electric indigo, desaturated */
-  --brand: #4f46e5;
-  --brand-light: #eef2ff;
+
+  /* iqkon brand — emerald */
+  --brand: #059669;
+  --brand-light: #ecfdf5;
+  --brand-dark: #047857;
 }
 
 @layer base {
@@ -73,6 +85,6 @@
     text-wrap: balance;
   }
   .brand-ring {
-    @apply ring-2 ring-[#4f46e5]/30 ring-offset-2;
+    @apply ring-2 ring-[#059669]/30 ring-offset-2;
   }
 }

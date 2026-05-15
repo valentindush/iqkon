@@ -74,7 +74,7 @@ export function LoginForm() {
           <div className="w-full border-t border-zinc-200" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-[#fafafa] px-3 text-zinc-400">or</span>
+          <span className="bg-background px-3 text-zinc-400">or</span>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ export function LoginForm() {
             type="email"
             autoComplete="email"
             placeholder="you@company.com"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#4f46e5]/30 focus-visible:border-[#4f46e5]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
             aria-invalid={!!errors.email}
           />
           {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
@@ -114,7 +114,7 @@ export function LoginForm() {
             type="password"
             autoComplete="current-password"
             placeholder="••••••••"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#4f46e5]/30 focus-visible:border-[#4f46e5]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
             aria-invalid={!!errors.password}
           />
           {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}

@@ -33,7 +33,7 @@ export default async function BillingSuccessPage({ searchParams }: Props) {
       </div>
 
       <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white">
-        <span className="w-2 h-2 rounded-full bg-[#4f46e5]" />
+        <span className="w-2 h-2 rounded-full bg-[#059669]" />
         <span className="text-sm font-medium text-zinc-700 tabular-nums">
           {balance} credit{balance !== 1 ? 's' : ''} available
         </span>
