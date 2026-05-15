@@ -325,9 +325,9 @@ export function Generator({ balance }: GeneratorProps) {
             generationId={generationId}
           />
 
-          {generationId && selectedId && (
+          {exportOpen && generationId && selectedId && (
             <ExportModal
-              open={exportOpen}
+              open
               onClose={() => setExportOpen(false)}
               generationId={generationId}
               variationId={selectedId}

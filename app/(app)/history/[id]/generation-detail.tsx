@@ -125,9 +125,9 @@ export function GenerationDetail({
           </div>
         </div>
       )}
-      {selected && (
+      {exportOpen && selected && (
         <ExportModal
-          open={exportOpen}
+          open
           onClose={() => setExportOpen(false)}
           generationId={generationId}
           variationId={selectedId!}
