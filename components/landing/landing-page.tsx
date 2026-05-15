@@ -109,16 +109,11 @@ function Hero({ isLoggedIn }: { isLoggedIn: boolean }) {
           </div>
         </div>
 
-        {/* Hero visual — logo mosaic */}
-        <div className="hidden md:grid grid-cols-3 gap-2.5">
-          {DEMO_LOGOS.slice(0, 9).map((logo, i) => (
-            <div
-              key={i}
-              className="aspect-square rounded-xl border border-border bg-card flex items-center justify-center p-4 hover:border-[#f26419]/30 transition-colors"
-            >
-              <div dangerouslySetInnerHTML={{ __html: logo }} className="w-full h-full" />
-            </div>
-          ))}
+        {/* Hero visual — generated logo */}
+        <div className="hidden md:flex items-center justify-center">
+          <div className="rounded-2xl border border-border bg-card p-10 shadow-sm">
+            <img src="/favicon.svg" alt="iqkon logo" className="w-64 h-auto" />
+          </div>
         </div>
       </div>
     </section>
