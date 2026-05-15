@@ -2,6 +2,7 @@
 
 import { requireUser } from '@/lib/auth-helpers';
 import { deductCredits, refundCredits } from '@/lib/credits';
+import { checkGenerationRateLimit } from '@/lib/rate-limit';
 import { generateLogos } from '@/lib/ai/generator';
 import { uploadSvg } from '@/lib/supabase';
 import { db } from '@/lib/db/client';
@@ -16,6 +17,11 @@ const CREDIT_COST = 1;
 
 export async function generateAction(input: GenerationInput): Promise<GenerateActionResult> {
   const user = await requireUser();
+
+  const { allowed } = await checkGenerationRateLimit(user.id);
+  if (!allowed) {
+    return { ok: false, error: 'Rate limit reached — maximum 10 generations per hour.' };
+  }
 
   const deduction = await deductCredits(user.id, CREDIT_COST, 'generation');
   if (!deduction.ok) {
