@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -100,29 +100,31 @@ export function AppNav({ user, balance }: AppNavProps) {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="w-52">
-              <DropdownMenuLabel className="font-normal">
+              {/* User info header — plain div, no Group needed */}
+              <div className="px-3 py-2 border-b border-border">
                 <p className="text-sm font-medium text-foreground truncate">{user.name}</p>
                 <p className="text-xs text-muted-foreground truncate mt-0.5">{user.email}</p>
-              </DropdownMenuLabel>
+              </div>
+
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={navigate('/settings')} className="cursor-pointer">
+                  Profile &amp; settings
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={navigate('/billing')} className="cursor-pointer">
+                  Billing
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
 
               <DropdownMenuSeparator />
 
-              <DropdownMenuItem onClick={navigate('/settings')} className="cursor-pointer">
-                Profile &amp; settings
-              </DropdownMenuItem>
-
-              <DropdownMenuItem onClick={navigate('/billing')} className="cursor-pointer">
-                Billing
-              </DropdownMenuItem>
-
-              <DropdownMenuSeparator />
-
-              <DropdownMenuItem
-                onClick={handleSignOut}
-                className="text-red-600 focus:text-red-600 focus:bg-red-50 cursor-pointer"
-              >
-                Sign out
-              </DropdownMenuItem>
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  onClick={handleSignOut}
+                  className="text-red-600 focus:text-red-600 focus:bg-red-50 cursor-pointer"
+                >
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
