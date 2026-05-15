@@ -5,11 +5,20 @@ import type { AIProvider, GenerationInput, GenerationResult } from './types';
 export class RecraftProvider implements AIProvider {
   readonly name = 'recraft' as const;
   private readonly apiUrl = 'https://external.api.recraft.ai/v1/images/generations';
-  private readonly model = 'recraftv4';
+  // recraftv4_vector = native SVG output; styles not supported on V4
+  private readonly model = 'recraftv4_vector';
 
   async generate(input: GenerationInput, variationCount: number): Promise<GenerationResult> {
     const start = Date.now();
     const prompt = buildRecraftPrompt(input);
+    // V4 Vector caps at 6 images per request
+    const n = Math.min(variationCount, 6);
+
+    const colors = [
+      ...(input.primaryColor ? [hexToRgb(input.primaryColor)] : []),
+      ...(input.secondaryColor ? [hexToRgb(input.secondaryColor)] : []),
+      ...(input.accentColor ? [hexToRgb(input.accentColor)] : []),
+    ];
 
     const response = await fetch(this.apiUrl, {
       method: 'POST',
@@ -19,25 +28,17 @@ export class RecraftProvider implements AIProvider {
       },
       body: JSON.stringify({
         prompt,
-        n: variationCount,
         model: this.model,
+        n,
         response_format: 'url',
-        size: '1024x1024',
-        style: 'vector_illustration',
-        substyle: 'vector_illustration',
-        controls: {
-          colors: [
-            ...(input.primaryColor ? [hexToRgb(input.primaryColor)] : []),
-            ...(input.secondaryColor ? [hexToRgb(input.secondaryColor)] : []),
-            ...(input.accentColor ? [hexToRgb(input.accentColor)] : []),
-          ],
-        },
+        // style is not supported on V4 models — omit entirely
+        ...(colors.length > 0 ? { controls: { colors } } : {}),
       }),
     });
 
     if (!response.ok) {
-      const error = await response.text();
-      throw new Error(`Recraft API error: ${response.status} ${error}`);
+      const errorText = await response.text();
+      throw new Error(`Recraft API error ${response.status}: ${errorText}`);
     }
 
     const data = (await response.json()) as { data: Array<{ url: string }> };

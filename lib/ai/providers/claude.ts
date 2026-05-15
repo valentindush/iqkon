@@ -18,7 +18,7 @@ export class GenerationError extends Error {
 export class ClaudeProvider implements AIProvider {
   readonly name = 'claude' as const;
   private readonly client: Anthropic;
-  private readonly model = 'claude-sonnet-4-5';
+  private readonly model = 'claude-opus-4-7';
 
   constructor() {
     this.client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
