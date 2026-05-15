@@ -77,11 +77,6 @@ function Hero({ isLoggedIn }: { isLoggedIn: boolean }) {
     <section className="max-w-6xl mx-auto px-5 pt-20 pb-16 md:pt-28 md:pb-24">
       <div className="grid md:grid-cols-[1fr_420px] gap-12 items-center">
         <div className="space-y-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-secondary/60 text-xs text-muted-foreground">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#f26419]" />
-            Powered by Recraft V4 Vector — native SVG output
-          </div>
-
           <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-foreground text-balance">
             App icons for devs.<br />Done in seconds.
           </h1>
@@ -95,11 +90,9 @@ function Hero({ isLoggedIn }: { isLoggedIn: boolean }) {
               href={isLoggedIn ? '/generate' : '/signup'}
               className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#f26419] hover:bg-[#ea580c] text-white text-sm font-semibold transition-colors active:scale-[0.98]"
             >
-              {isLoggedIn ? 'Go to generator →' : 'Start free — 3 credits included'}
+              {isLoggedIn ? 'Go to generator →' : 'Get started for free'}
             </Link>
-            {!isLoggedIn && (
-              <p className="text-xs text-muted-foreground">No credit card needed</p>
-            )}
+            
           </div>
 
           <div className="flex items-center gap-6 pt-2">
