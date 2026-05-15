@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { generateAction } from './actions';
-import type { GenerationInput, LogoType, LogoStyle } from '@/lib/ai/providers/types';
+import type { LogoType, LogoStyle, GenerationInput } from '@/lib/ai/providers/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -67,7 +67,6 @@ export function Generator({ balance }: GeneratorProps) {
   const [style, setStyle] = useState<LogoStyle>('minimal');
   const [primaryColor, setPrimaryColor] = useState('#4f46e5');
   const [secondaryColor, setSecondaryColor] = useState('');
-  const [quality, setQuality] = useState<'standard' | 'pro'>('standard');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isValid = appName.trim().length > 0 && description.trim().length >= 10;
@@ -101,7 +100,7 @@ export function Generator({ balance }: GeneratorProps) {
       ...(secondaryColor ? { secondaryColor } : {}),
     };
 
-    const result = await generateAction({ ...input, quality });
+    const result = await generateAction(input);
     clearInterval(interval);
 
     if (!result.ok) {
@@ -229,46 +228,12 @@ export function Generator({ balance }: GeneratorProps) {
               </div>
             </div>
 
-              {/* Provider toggle */}
-              <div className="space-y-2">
-                <Label className="text-xs font-medium text-zinc-700">Engine</Label>
-                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-zinc-100">
-                  <button
-                    onClick={() => setQuality('standard')}
-                    className={cn(
-                      'py-1.5 rounded-md text-xs font-medium transition-all',
-                      quality === 'standard'
-                        ? 'bg-white text-zinc-900 shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-700'
-                    )}
-                  >
-                    Claude — 1 credit
-                  </button>
-                  <button
-                    onClick={() => setQuality('pro')}
-                    className={cn(
-                      'py-1.5 rounded-md text-xs font-medium transition-all',
-                      quality === 'pro'
-                        ? 'bg-white text-zinc-900 shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-700'
-                    )}
-                  >
-                    Recraft — 3 credits
-                  </button>
-                </div>
-                <p className="text-[11px] text-zinc-400">
-                  {quality === 'standard'
-                    ? 'Claude Opus 4.7 · SVG code generation'
-                    : 'Recraft V4 Vector · Native SVG output'}
-                </p>
-              </div>
-
             <Button
               onClick={handleGenerate}
-              disabled={!isValid || balance < (quality === 'pro' ? 3 : 1)}
+              disabled={!isValid || balance < 1}
               className="w-full h-10 bg-[#0c0c0e] hover:bg-zinc-800 text-sm font-medium active:scale-[0.99] transition-all disabled:opacity-40"
             >
-              Generate — {quality === 'pro' ? '3' : '1'} credit{quality === 'pro' ? 's' : ''}
+              Generate — 1 credit
             </Button>
           </div>
 

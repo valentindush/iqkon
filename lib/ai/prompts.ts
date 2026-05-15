@@ -194,51 +194,120 @@ function getStyleGuidance(style: string): string {
 }
 
 export function buildRecraftPrompt(input: GenerationInput): string {
-  const styleDesc = getRecraftStyleDescriptor(input.style);
-  const typeDesc = getRecraftTypeDescriptor(input.logoType, input.appName);
+  const colors = [input.primaryColor, input.secondaryColor, input.accentColor]
+    .filter(Boolean)
+    .join(' and ');
 
-  return `Professional ${input.style} logo for "${input.appName}", a ${input.description}.
+  return `${getTypePrompt(input.logoType, input.appName, input.description)}
 
-${typeDesc}
+VISUAL STYLE: ${getStylePrompt(input.style)}
 
-Style: ${styleDesc}. Clean geometric shapes, modern tech aesthetic similar to Linear, Vercel, Stripe, Supabase. Production-ready brand mark.
+COMPLEXITY RULE: Maximum 3 to 5 geometric shapes total. Simple enough to be instantly recognizable at 20×20 pixels. Every shape must serve a purpose — remove anything decorative.
 
-Color palette: primary ${input.primaryColor}${input.secondaryColor ? `, secondary ${input.secondaryColor}` : ''}${input.accentColor ? `, accent ${input.accentColor}` : ''}.
+COLOR: Use only ${colors}. Transparent background. Do not introduce any other colors.
 
-Transparent background. No text labels. No mockup context. No decorative elements outside the mark itself. Centered composition. Vector-clean lines. Scalable design that works at favicon size and app icon size.
+COMPOSITION: Perfectly centered isolated mark. 20% padding on all sides. Single focal element, no competing shapes around it.
 
-Negative prompts: no lightbulbs, no gears, no generic swooshes, no clipart style, no 3D effects, no shadows, no realistic rendering, no photographic elements, no skeuomorphism.`;
+BRAND CONTEXT: Tech product for developers. Aesthetic reference: Linear, Vercel, Stripe, Supabase — precise, modern, trustworthy.
+
+DO NOT include: text of any kind, drop shadows, gradients (unless gradient style is requested), glow effects, 3D shading, decorative frames or borders, circular text paths, badge ribbons, gear/cog shapes, lightbulbs, circuit board patterns, generic swooshes, lens flares, sparkles, stock icon aesthetics, clipart style, ornamental detail, background shapes or fills.`;
 }
 
-function getRecraftTypeDescriptor(logoType: string, appName: string): string {
+function getTypePrompt(logoType: string, appName: string, description: string): string {
   const initial = appName.charAt(0).toUpperCase();
-  const descriptors: Record<string, string> = {
-    lettermark: `Custom letterform of the letter "${initial}" as a geometric mark.`,
-    wordmark: `The text "${appName}" rendered as a custom modern logotype.`,
-    icon_mark: `Abstract geometric symbol, no text. Standalone iconic mark.`,
-    combination_mark: `Geometric icon mark on the left with "${appName}" wordmark on the right.`,
-    monogram: `Intertwined monogram formed from the letters of "${appName}".`,
-    emblem: `Modern minimal emblem with geometric boundary containing a symbol.`,
-    abstract_mark: `Pure abstract geometric form, non-representational.`,
-    pictorial_mark: `Simplified geometric representation of a recognizable object.`,
+  const types: Record<string, string> = {
+    lettermark:
+      `Single geometric letterform — the letter "${initial}" — designed as a custom abstract shape, not a font. ` +
+      `Treat the letter as pure geometry: angular strokes, intentional negative space, no serifs. ` +
+      `Brand: "${appName}", ${description}.`,
+
+    wordmark:
+      `The word "${appName}" as a clean, custom logotype. ` +
+      `Modern sans-serif letter shapes, tight tracking, consistent stroke weight. ` +
+      `Brand context: ${description}.`,
+
+    icon_mark:
+      `A single abstract geometric symbol representing "${appName}" — ${description}. ` +
+      `No letters. A standalone icon that works as a favicon and an app icon. ` +
+      `Unique, ownable shape — not a generic icon library symbol.`,
+
+    combination_mark:
+      `Icon mark on the left, the word "${appName}" as a logotype on the right. ` +
+      `Icon and text aligned to the same optical center line. ` +
+      `Brand: ${description}.`,
+
+    monogram:
+      `Monogram built from the initials of "${appName}". Letters overlapping or interlocked into one unified geometric shape. ` +
+      `Reads as a single mark, not separate letters. Brand: ${description}.`,
+
+    emblem:
+      `A single minimal symbol for "${appName}" contained inside a geometric boundary — circle, hexagon, or square. ` +
+      `Modern interpretation, not a vintage badge. The inner symbol should be simple and bold. ` +
+      `Brand: ${description}.`,
+
+    abstract_mark:
+      `A non-representational geometric form for "${appName}" — ${description}. ` +
+      `Pure shape: built from 2–4 polygons or curved segments. ` +
+      `Feels intentional and balanced, not randomly generated.`,
+
+    pictorial_mark:
+      `A highly simplified, geometric illustration of a real object that relates to "${appName}" — ${description}. ` +
+      `Reduced to essential silhouette only, like a well-designed icon. No decorative detail.`,
   };
-  return descriptors[logoType] ?? descriptors.icon_mark;
+  return types[logoType] ?? types.icon_mark;
 }
 
-function getRecraftStyleDescriptor(style: string): string {
-  const descriptors: Record<string, string> = {
-    minimal: 'Ultra-minimal with maximum whitespace',
-    geometric: 'Precise geometric construction with visible mathematical logic',
-    bold: 'Bold thick strokes with strong visual weight',
-    rounded: 'Soft rounded corners, friendly approachable feel',
-    sharp: 'Sharp angles and crisp corners, modern and edgy',
-    outlined: 'Outline-only stroke design, no filled shapes',
-    filled: 'Solid filled shapes with strong silhouette',
-    gradient: 'Smooth color gradients with depth',
-    duotone: 'Two-color flat design with clean color blocks',
-    isometric: 'Isometric 3D perspective with 30-degree angles',
-    monoline: 'Single continuous line forming the entire mark',
-    futuristic: 'Futuristic tech-forward design with geometric precision',
+function getStylePrompt(style: string): string {
+  const styles: Record<string, string> = {
+    minimal:
+      'Extreme restraint. One or two shapes maximum. 70% negative space. ' +
+      'If a shape can be removed without losing the idea, remove it. Quiet, confident, expensive-feeling.',
+
+    geometric:
+      'Built entirely from perfect geometric primitives: circles, squares, equilateral triangles, regular polygons. ' +
+      'Compass-and-ruler construction. Mathematical precision. Looks engineered, not drawn by hand.',
+
+    bold:
+      'Heavy, high-contrast filled shapes. Thick strokes if outlines are used. ' +
+      'Strong visual weight that reads instantly at any size. High ink density.',
+
+    rounded:
+      'All corners heavily rounded — large border radii, pill shapes, soft circles. ' +
+      'Friendly and approachable. No sharp angles anywhere.',
+
+    sharp:
+      'Razor-sharp triangular forms and acute angles — under 45 degrees where possible. ' +
+      'Diagonal slices, pointed tips, knife-like edges. Zero rounded corners. Zero curves. ' +
+      'Every edge terminates in a point or a perfectly straight line.',
+
+    outlined:
+      'Stroke-only construction — no filled areas at all. ' +
+      'Single consistent stroke weight throughout. The shape is defined entirely by its outline.',
+
+    filled:
+      'Completely solid filled shapes with no visible stroke. ' +
+      'Strong clean silhouette. The shape reads as a flat color block.',
+
+    gradient:
+      'Smooth linear gradient from the primary color to the secondary color across the main shape. ' +
+      'The gradient should feel intentional and directional, not decorative.',
+
+    duotone:
+      'Exactly two flat colors — no gradients, no shading, no tints. ' +
+      'The two colors interact to create depth through overlap or adjacency.',
+
+    isometric:
+      'Three-dimensional geometric form rendered in isometric projection — 30-degree axes. ' +
+      'Flat-shaded faces using two or three tones of the primary color. No perspective distortion.',
+
+    monoline:
+      'A single continuous line of perfectly even weight forms the entire mark. ' +
+      'The line never changes thickness. Feels hand-drawn but geometrically precise.',
+
+    futuristic:
+      'Angular, asymmetric geometry that suggests motion or intelligence. ' +
+      'Clean tech aesthetic: think circuit traces, satellite components, precision engineering. ' +
+      'Sharp but not aggressive. Sophisticated, not sci-fi.',
   };
-  return descriptors[style] ?? descriptors.minimal;
+  return styles[style] ?? styles.minimal;
 }

@@ -8,30 +8,24 @@ import { db } from '@/lib/db/client';
 import { generations } from '@/lib/db/schema';
 import type { GenerationInput } from '@/lib/ai/providers/types';
 
-export type GenerateActionInput = GenerationInput & { quality?: 'standard' | 'pro' };
-
 export type GenerateActionResult =
   | { ok: true; generationId: string; variations: Array<{ id: string; svgPublicUrl: string }> }
   | { ok: false; error: string };
 
-export async function generateAction(input: GenerateActionInput): Promise<GenerateActionResult> {
+const CREDIT_COST = 1;
+
+export async function generateAction(input: GenerationInput): Promise<GenerateActionResult> {
   const user = await requireUser();
 
-  const quality = input.quality ?? 'standard';
-  const provider = quality === 'pro' ? 'recraft' : 'claude';
-  const creditCost = quality === 'pro' ? 3 : 1;
-
-  // Deduct credits before generating
-  const deduction = await deductCredits(user.id, creditCost, 'generation');
+  const deduction = await deductCredits(user.id, CREDIT_COST, 'generation');
   if (!deduction.ok) {
     return { ok: false, error: 'Insufficient credits. Please top up to continue.' };
   }
 
   try {
     const start = Date.now();
-    const result = await generateLogos(input, { provider, variationCount: 4 });
+    const result = await generateLogos(input, { provider: 'recraft', variationCount: 4 });
 
-    // Upload each SVG to Supabase Storage
     const generationId = crypto.randomUUID();
     const variations = await Promise.all(
       result.svgs.map(async (svg, i) => {
@@ -42,7 +36,6 @@ export async function generateAction(input: GenerateActionInput): Promise<Genera
       })
     );
 
-    // Persist generation record
     await db.insert(generations).values({
       id: generationId,
       userId: user.id,
@@ -55,9 +48,9 @@ export async function generateAction(input: GenerateActionInput): Promise<Genera
       secondaryColor: input.secondaryColor ?? null,
       accentColor: input.accentColor ?? null,
       provider: result.provider,
-      providerModel: `${result.provider}/v1`,
+      providerModel: `${result.provider}/v4-vector`,
       variations,
-      creditsUsed: creditCost,
+      creditsUsed: CREDIT_COST,
       generationDurationMs: Date.now() - start,
       status: 'completed',
     });
@@ -68,8 +61,7 @@ export async function generateAction(input: GenerateActionInput): Promise<Genera
       variations: variations.map((v) => ({ id: v.id, svgPublicUrl: v.svgPublicUrl })),
     };
   } catch (err) {
-    // Refund on failure
-    await refundCredits(user.id, creditCost, 'generation_failed');
+    await refundCredits(user.id, CREDIT_COST, 'generation_failed');
     console.error('Generation failed:', err);
     return {
       ok: false,
