@@ -33,42 +33,64 @@ export function CreditPackCard({ pack }: { pack: Pack }) {
 
   const perCredit = (pack.priceUsd / pack.credits).toFixed(2);
 
+  if (pack.popular) {
+    return (
+      <div className="relative flex flex-col rounded-2xl bg-[#064e3b] p-7 overflow-hidden">
+        {/* Subtle texture overlay */}
+        <div className="absolute inset-0 opacity-[0.03]"
+          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }}
+        />
+
+        <div className="relative flex-1 space-y-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-1">Most popular</p>
+              <p className="text-xl font-bold text-white">{pack.label}</p>
+            </div>
+            <span className="text-xs text-emerald-400/70 font-mono tabular-nums pt-1">${perCredit}/gen</span>
+          </div>
+
+          <div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-6xl font-bold text-white tabular-nums tracking-tight">${pack.priceUsd}</span>
+            </div>
+            <p className="text-emerald-300/80 text-sm mt-1">{pack.credits} generations included</p>
+          </div>
+        </div>
+
+        <button
+          onClick={handleBuy}
+          disabled={loading}
+          className="relative mt-8 w-full h-11 rounded-xl bg-white text-[#064e3b] text-sm font-semibold transition-all hover:bg-emerald-50 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {loading ? 'Redirecting…' : `Get ${pack.credits} credits`}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className={cn(
-      'relative flex flex-col rounded-xl border bg-white p-5 transition-all',
-      pack.popular
-        ? 'border-[#059669] shadow-[0_0_0_1px_rgba(5,150,105,0.3)]'
-        : 'border-zinc-200 hover:border-zinc-300'
+      'flex flex-col rounded-2xl border bg-card p-5 transition-colors',
+      'border-border hover:border-[#059669]/40'
     )}>
-      {pack.popular && (
-        <span className="absolute -top-2.5 left-4 px-2.5 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-semibold tracking-wide">
-          MOST POPULAR
-        </span>
-      )}
-
       <div className="flex-1 space-y-3">
-        <div>
-          <p className="text-sm font-semibold text-zinc-900">{pack.label}</p>
-          <p className="text-xs text-zinc-500 mt-0.5">{pack.description}</p>
-        </div>
+        <p className="text-sm font-semibold text-foreground">{pack.label}</p>
 
         <div className="flex items-baseline gap-1">
-          <span className="text-2xl font-bold text-zinc-900 tabular-nums">${pack.priceUsd}</span>
-          <span className="text-xs text-zinc-400">USD</span>
+          <span className="text-2xl font-bold text-foreground tabular-nums">${pack.priceUsd}</span>
         </div>
 
-        <p className="text-[11px] text-zinc-400">${perCredit} per generation</p>
+        <div className="space-y-1">
+          <p className="text-xs text-muted-foreground">{pack.credits} generations</p>
+          <p className="text-[11px] text-muted-foreground/60">${perCredit} per generation</p>
+        </div>
       </div>
 
       <button
         onClick={handleBuy}
         disabled={loading}
-        className={cn(
-          'mt-5 w-full h-9 rounded-lg text-sm font-medium transition-all active:scale-[0.98] disabled:opacity-50',
-          pack.popular
-            ? 'bg-[#059669] hover:bg-emerald-700 text-white'
-            : 'bg-zinc-900 hover:bg-zinc-700 text-white'
-        )}
+        className="mt-5 w-full h-9 rounded-lg bg-foreground hover:opacity-80 text-background text-xs font-medium transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {loading ? 'Redirecting…' : 'Buy'}
       </button>
