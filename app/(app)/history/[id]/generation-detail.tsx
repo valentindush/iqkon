@@ -45,7 +45,7 @@ export function GenerationDetail({
               className={cn(
                 'relative aspect-square rounded-xl border-2 bg-white p-4 transition-all',
                 selectedId === v.id
-                  ? 'border-[#059669] shadow-[0_0_0_3px_rgba(5,150,105,0.12)]'
+                  ? 'border-[#f26419] shadow-[0_0_0_3px_rgba(242,100,25,0.12)]'
                   : 'border-zinc-200 hover:border-zinc-300'
               )}
             >
@@ -53,7 +53,7 @@ export function GenerationDetail({
                 V{i + 1}
               </span>
               {selectedId === v.id && (
-                <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#059669] flex items-center justify-center">
+                <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#f26419] flex items-center justify-center">
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                     <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>

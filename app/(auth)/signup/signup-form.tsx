@@ -100,7 +100,7 @@ export function SignupForm() {
             type="text"
             autoComplete="name"
             placeholder="Your name"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#f26419]/30 focus-visible:border-[#f26419]"
             aria-invalid={!!errors.name}
           />
           {errors.name && <p className="text-xs text-red-600">{errors.name}</p>}
@@ -116,7 +116,7 @@ export function SignupForm() {
             type="email"
             autoComplete="email"
             placeholder="you@company.com"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#f26419]/30 focus-visible:border-[#f26419]"
             aria-invalid={!!errors.email}
           />
           {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
@@ -132,7 +132,7 @@ export function SignupForm() {
             type="password"
             autoComplete="new-password"
             placeholder="Min. 8 characters"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#f26419]/30 focus-visible:border-[#f26419]"
             aria-invalid={!!errors.password}
           />
           {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}

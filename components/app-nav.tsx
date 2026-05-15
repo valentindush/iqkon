@@ -38,7 +38,7 @@ export function AppNav({ user, balance }: AppNavProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-6">
         {/* Logo */}
         <Link href="/generate" className="flex items-center gap-2 shrink-0 group">
-          <span className="w-6 h-6 rounded-md bg-[#059669] flex items-center justify-center text-white text-[10px] font-bold">
+          <span className="w-6 h-6 rounded-md bg-[#f26419] flex items-center justify-center text-white text-[10px] font-bold">
             iq
           </span>
           <span className="text-sm font-semibold text-zinc-900 group-hover:text-zinc-700 transition-colors">
@@ -71,7 +71,7 @@ export function AppNav({ user, balance }: AppNavProps) {
             href="/billing"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 transition-colors group"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#f26419]" />
             <span className="text-xs font-medium text-zinc-700 tabular-nums">
               {balance} credit{balance !== 1 ? 's' : ''}
             </span>

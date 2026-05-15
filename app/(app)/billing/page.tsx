@@ -78,7 +78,7 @@ export default async function BillingPage() {
                     <td className="px-4 py-3 text-right">
                       <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${
                         tx.status === 'completed'
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-orange-50 text-orange-700'
                           : tx.status === 'refunded'
                           ? 'bg-amber-50 text-amber-700'
                           : 'bg-secondary text-muted-foreground'

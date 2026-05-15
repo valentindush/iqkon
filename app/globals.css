@@ -32,40 +32,40 @@
 }
 
 :root {
-  /* Surfaces — emerald-tinted off-white, not pure grey */
-  --background: oklch(0.975 0.008 162);   /* warm green off-white */
-  --card: oklch(0.995 0.004 162);         /* near-white with green whisper */
-  --popover: oklch(0.995 0.004 162);
+  /* Surfaces — warm orange-tinted off-white */
+  --background: oklch(0.977 0.008 60);   /* warm off-white */
+  --card: oklch(0.996 0.004 60);         /* near-white warm */
+  --popover: oklch(0.996 0.004 60);
 
   /* Text */
-  --foreground: oklch(0.16 0.025 165);    /* dark green-black */
-  --card-foreground: oklch(0.16 0.025 165);
-  --popover-foreground: oklch(0.16 0.025 165);
+  --foreground: oklch(0.16 0.024 42);    /* warm near-black */
+  --card-foreground: oklch(0.16 0.024 42);
+  --popover-foreground: oklch(0.16 0.024 42);
 
-  /* Primary action (buttons) — near-black, not pure black */
-  --primary: oklch(0.16 0.025 165);
-  --primary-foreground: oklch(0.975 0.008 162);
+  /* Primary action buttons */
+  --primary: oklch(0.16 0.024 42);
+  --primary-foreground: oklch(0.977 0.008 60);
 
   /* Secondary / muted surfaces */
-  --secondary: oklch(0.945 0.012 162);
-  --secondary-foreground: oklch(0.16 0.025 165);
-  --muted: oklch(0.945 0.012 162);
-  --muted-foreground: oklch(0.52 0.04 162);   /* muted green-grey text */
-  --accent: oklch(0.945 0.012 162);
-  --accent-foreground: oklch(0.16 0.025 165);
+  --secondary: oklch(0.946 0.012 58);
+  --secondary-foreground: oklch(0.16 0.024 42);
+  --muted: oklch(0.946 0.012 58);
+  --muted-foreground: oklch(0.52 0.04 50);
+  --accent: oklch(0.946 0.012 58);
+  --accent-foreground: oklch(0.16 0.024 42);
 
-  /* Borders — green-tinted, not pure zinc */
-  --border: oklch(0.89 0.018 162);
-  --input: oklch(0.89 0.018 162);
-  --ring: oklch(0.65 0.12 162);               /* emerald focus ring */
+  /* Borders — warm-tinted */
+  --border: oklch(0.89 0.016 58);
+  --input: oklch(0.89 0.016 58);
+  --ring: oklch(0.65 0.14 42);          /* orange focus ring */
 
   --destructive: #dc2626;
   --radius: 0.5rem;
 
-  /* iqkon brand — emerald */
-  --brand: #059669;
-  --brand-light: #ecfdf5;
-  --brand-dark: #047857;
+  /* iqkon brand — electric orange */
+  --brand: #f26419;
+  --brand-light: #fff7ed;
+  --brand-dark: #ea580c;
 }
 
 @layer base {
@@ -85,6 +85,6 @@
     text-wrap: balance;
   }
   .brand-ring {
-    @apply ring-2 ring-[#059669]/30 ring-offset-2;
+    @apply ring-2 ring-[#f26419]/30 ring-offset-2;
   }
 }

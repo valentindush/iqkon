@@ -94,13 +94,13 @@ export function ExportModal({
                   className={cn(
                     'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border text-left transition-all',
                     checked
-                      ? 'border-[#059669] bg-[#ecfdf5]'
+                      ? 'border-[#f26419] bg-[#fff7ed]'
                       : 'border-zinc-200 bg-white hover:border-zinc-300'
                   )}
                 >
                   <span className={cn(
                     'w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-all',
-                    checked ? 'bg-[#059669] border-[#059669]' : 'border-zinc-300'
+                    checked ? 'bg-[#f26419] border-[#f26419]' : 'border-zinc-300'
                   )}>
                     {checked && (
                       <svg width="8" height="8" viewBox="0 0 8 8" fill="none">

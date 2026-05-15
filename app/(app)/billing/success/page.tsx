@@ -19,8 +19,8 @@ export default async function BillingSuccessPage({ searchParams }: Props) {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-24 text-center space-y-6">
-      <div className="mx-auto w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-emerald-600">
+      <div className="mx-auto w-14 h-14 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-orange-600">
           <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </div>
@@ -33,7 +33,7 @@ export default async function BillingSuccessPage({ searchParams }: Props) {
       </div>
 
       <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white">
-        <span className="w-2 h-2 rounded-full bg-[#059669]" />
+        <span className="w-2 h-2 rounded-full bg-[#f26419]" />
         <span className="text-sm font-medium text-zinc-700 tabular-nums">
           {balance} credit{balance !== 1 ? 's' : ''} available
         </span>

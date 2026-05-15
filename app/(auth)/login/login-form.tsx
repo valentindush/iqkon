@@ -96,7 +96,7 @@ export function LoginForm() {
             type="email"
             autoComplete="email"
             placeholder="you@company.com"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#f26419]/30 focus-visible:border-[#f26419]"
             aria-invalid={!!errors.email}
           />
           {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
@@ -114,7 +114,7 @@ export function LoginForm() {
             type="password"
             autoComplete="current-password"
             placeholder="••••••••"
-            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#059669]/30 focus-visible:border-[#059669]"
+            className="h-10 text-sm border-zinc-200 focus-visible:ring-[#f26419]/30 focus-visible:border-[#f26419]"
             aria-invalid={!!errors.password}
           />
           {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}
