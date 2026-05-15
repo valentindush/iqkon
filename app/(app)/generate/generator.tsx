@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { ExportModal } from '@/components/export-modal';
 
 interface GeneratorProps {
   balance: number;
@@ -67,6 +68,7 @@ export function Generator({ balance }: GeneratorProps) {
   const [style, setStyle] = useState<LogoStyle>('minimal');
   const [primaryColor, setPrimaryColor] = useState('#4f46e5');
   const [secondaryColor, setSecondaryColor] = useState('');
+  const [exportOpen, setExportOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isValid = appName.trim().length > 0 && description.trim().length >= 10;
@@ -295,6 +297,15 @@ export function Generator({ balance }: GeneratorProps) {
               <p className="text-sm text-zinc-500">{style} · {logoType.replace('_', ' ')} · 4 variations</p>
             </div>
             <div className="flex items-center gap-2">
+              {selectedId && (
+                <Button
+                  size="sm"
+                  onClick={() => setExportOpen(true)}
+                  className="text-xs h-8 bg-[#0c0c0e] hover:bg-zinc-800"
+                >
+                  Export ZIP
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="sm"
@@ -313,6 +324,17 @@ export function Generator({ balance }: GeneratorProps) {
             primaryColor={primaryColor}
             generationId={generationId}
           />
+
+          {generationId && selectedId && (
+            <ExportModal
+              open={exportOpen}
+              onClose={() => setExportOpen(false)}
+              generationId={generationId}
+              variationId={selectedId}
+              appName={appName}
+              svgUrl={variations.find((v) => v.id === selectedId)?.svgPublicUrl ?? ''}
+            />
+          )}
         </div>
       )}
     </div>

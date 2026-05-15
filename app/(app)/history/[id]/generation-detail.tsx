@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { ExportModal } from '@/components/export-modal';
 import type { GenerationVariation } from '@/lib/db/schema';
 
 interface Props {
@@ -26,8 +27,10 @@ export function GenerationDetail({
   const [selectedId, setSelectedId] = useState(
     selectedVariationId ?? variations[0]?.id ?? null
   );
+  const [exportOpen, setExportOpen] = useState(false);
 
   const selected = variations.find((v) => v.id === selectedId);
+
 
   return (
     <div className="grid lg:grid-cols-[1fr_300px] gap-8">
@@ -104,15 +107,12 @@ export function GenerationDetail({
               Download SVG
             </a>
 
-            {/* Export all formats — M4 */}
             <Button
-              variant="outline"
               size="sm"
-              disabled
-              className="w-full text-xs h-9 border-zinc-200 text-zinc-400"
-              title="Coming in next update"
+              onClick={() => setExportOpen(true)}
+              className="w-full text-xs h-9 bg-[#0c0c0e] hover:bg-zinc-800 text-white"
             >
-              Export all formats (iOS, Android, web…)
+              Export all formats…
             </Button>
 
             {/* Regenerate with same inputs — links back to generate */}
@@ -124,6 +124,16 @@ export function GenerationDetail({
             </Link>
           </div>
         </div>
+      )}
+      {selected && (
+        <ExportModal
+          open={exportOpen}
+          onClose={() => setExportOpen(false)}
+          generationId={generationId}
+          variationId={selectedId!}
+          appName={appName}
+          svgUrl={selected.svgPublicUrl}
+        />
       )}
     </div>
   );
