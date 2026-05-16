@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { ExportModal } from '@/components/export-modal';
 import { SvgEditorModal } from '@/components/svg-editor/svg-editor-modal';
+import { DevicePreview } from '@/components/device-preview/device-preview';
 
 interface GeneratorProps {
   balance: number;
@@ -332,39 +333,46 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
             </div>
           </div>
 
-          {/* 2-column: variations grid + selected panel */}
-          <div className="grid lg:grid-cols-[1fr_260px] gap-6">
-            {/* Variations grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {variations.map((v, i) => (
-                <button
-                  key={v.id}
-                  onClick={() => setSelectedId(v.id)}
-                  className={cn(
-                    'group relative aspect-square rounded-xl border-2 bg-white p-5 transition-all duration-150',
-                    selectedId === v.id
-                      ? 'border-[#f26419] shadow-[0_0_0_3px_rgba(242,100,25,0.12)]'
-                      : 'border-zinc-200 hover:border-zinc-300 hover:shadow-sm'
-                  )}
-                >
-                  <span className="absolute top-2 left-2.5 text-[10px] font-medium text-zinc-300 group-hover:text-zinc-400 transition-colors">
-                    V{i + 1}
-                  </span>
-                  {selectedId === v.id && (
-                    <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#f26419] flex items-center justify-center">
-                      <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                        <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
+          {/* Flex row: [variations + preview] | [selected panel] */}
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
+
+            {/* Left: variations grid + device preview */}
+            <div className="flex-1 min-w-0 space-y-8">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {variations.map((v, i) => (
+                  <button
+                    key={v.id}
+                    onClick={() => setSelectedId(v.id)}
+                    className={cn(
+                      'group relative aspect-square rounded-xl border-2 bg-white p-5 transition-all duration-150',
+                      selectedId === v.id
+                        ? 'border-[#f26419] shadow-[0_0_0_3px_rgba(242,100,25,0.12)]'
+                        : 'border-zinc-200 hover:border-zinc-300 hover:shadow-sm'
+                    )}
+                  >
+                    <span className="absolute top-2 left-2.5 text-[10px] font-medium text-zinc-300 group-hover:text-zinc-400 transition-colors">
+                      V{i + 1}
                     </span>
-                  )}
-                  <img src={v.svgPublicUrl} alt={`V${i + 1}`} className="w-full h-full object-contain" draggable={false} />
-                </button>
-              ))}
+                    {selectedId === v.id && (
+                      <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#f26419] flex items-center justify-center">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                          <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    )}
+                    <img src={v.svgPublicUrl} alt={`V${i + 1}`} className="w-full h-full object-contain" draggable={false} />
+                  </button>
+                ))}
+              </div>
+
+              {selectedVariation && (
+                <DevicePreview svgUrl={selectedVariation.svgPublicUrl} appName={appName} />
+              )}
             </div>
 
-            {/* Selected variation panel */}
+            {/* Right: selected panel */}
             {selectedVariation && (
-              <div className="space-y-3">
+              <div className="w-65 shrink-0 space-y-3">
                 <div className="aspect-square rounded-xl border border-zinc-200 bg-white p-5 flex items-center justify-center">
                   <img src={selectedVariation.svgPublicUrl} alt={appName} className="w-full h-full object-contain" draggable={false} />
                 </div>

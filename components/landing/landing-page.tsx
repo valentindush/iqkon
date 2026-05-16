@@ -107,13 +107,13 @@ function Hero({ isLoggedIn }: { isLoggedIn: boolean }) {
         </div>
 
         {/* Hero visual — logo mosaic */}
-        <div className="hidden md:grid grid-cols-3 gap-2.5">
-          {DEMO_LOGOS.slice(0, 9).map((logo, i) => (
+        <div className="hidden md:grid grid-cols-4 gap-2.5">
+          {DEMO_LOGOS.map((src, i) => (
             <div
               key={i}
               className="aspect-square rounded-xl border border-border bg-card flex items-center justify-center p-4 hover:border-[#f26419]/30 transition-colors"
             >
-              <div dangerouslySetInnerHTML={{ __html: logo }} className="w-full h-full" />
+              <img src={src} alt="" className="w-full h-full object-contain" draggable={false} />
             </div>
           ))}
         </div>
@@ -209,16 +209,13 @@ function Showcase() {
         <p className="text-sm text-background/50 mt-1">Generated with iqkon. Minimal, geometric, ownable.</p>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-4 px-5 md:px-0 md:max-w-6xl md:mx-auto md:grid md:grid-cols-6 md:overflow-visible">
-        {DEMO_LOGOS.map((logo, i) => (
+      <div className="flex gap-3 overflow-x-auto pb-4 px-5 md:px-0 md:max-w-6xl md:mx-auto md:grid md:grid-cols-8 md:overflow-visible">
+        {DEMO_LOGOS.map((src, i) => (
           <div
             key={i}
             className="shrink-0 w-28 md:w-auto aspect-square rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center p-5 hover:bg-white/10 transition-colors"
           >
-            <div
-              dangerouslySetInnerHTML={{ __html: logo }}
-              className="w-full h-full [&_svg]:w-full [&_svg]:h-full"
-            />
+            <img src={src} alt="" className="w-full h-full object-contain" draggable={false} />
           </div>
         ))}
       </div>
@@ -377,31 +374,13 @@ function Footer() {
   );
 }
 
-/* ── Demo SVG logos (inline, no external requests) ─────────── */
-
-const DEMO_LOGOS: string[] = [
-  // Minimal triangle lettermark
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 15L85 80H15L50 15Z" fill="#f26419"/><path d="M50 35L70 70H30L50 35Z" fill="#fff7ed"/></svg>`,
-  // Geometric circle mark
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" stroke="#1a1510" stroke-width="6" fill="none"/><circle cx="50" cy="50" r="12" fill="#1a1510"/><line x1="50" y1="18" x2="50" y2="82" stroke="#1a1510" stroke-width="3"/></svg>`,
-  // Sharp hexagon
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 12L84 31V69L50 88L16 69V31L50 12Z" fill="#1a1510"/><path d="M50 28L72 40.5V65.5L50 78L28 65.5V40.5L50 28Z" fill="#f26419"/></svg>`,
-  // Lettermark A
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 80L50 20L80 80M32 60H68" stroke="#1a1510" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
-  // Abstract overlapping squares
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="20" y="20" width="40" height="40" fill="#1a1510"/><rect x="40" y="40" width="40" height="40" fill="#f26419"/></svg>`,
-  // Monoline circle with cross
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" stroke="#1a1510" stroke-width="5" fill="none"/><path d="M50 16V84M16 50H84" stroke="#f26419" stroke-width="5" stroke-linecap="round"/></svg>`,
-  // Bold diamond
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 14L86 50L50 86L14 50L50 14Z" fill="#1a1510"/><path d="M50 30L70 50L50 70L30 50L50 30Z" fill="#f26419"/></svg>`,
-  // Geometric arc mark
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 75 A40 40 0 0 1 80 75" stroke="#1a1510" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M30 75 A28 28 0 0 1 70 75" stroke="#f26419" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
-  // Vertical bars
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="18" y="25" width="14" height="50" rx="3" fill="#1a1510"/><rect x="43" y="15" width="14" height="70" rx="3" fill="#f26419"/><rect x="68" y="32" width="14" height="43" rx="3" fill="#1a1510" opacity=".4"/></svg>`,
-  // Sharp Z lettermark
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M22 25H78L22 75H78" stroke="#1a1510" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
-  // Ring with dot
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" stroke="#f26419" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="8" fill="#f26419"/></svg>`,
-  // Two triangles
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 18L82 70H18L50 18Z" fill="#1a1510"/><path d="M50 82L18 30H82L50 82Z" fill="#f26419" opacity=".35"/></svg>`,
+const DEMO_LOGOS = [
+  '/examples/Beacon.svg',
+  '/examples/Nexus.svg',
+  '/examples/atlas.svg',
+  '/examples/cypher.svg',
+  '/examples/flux.svg',
+  '/examples/onyx.svg',
+  '/examples/radar.svg',
+  '/examples/sprout.svg',
 ];
