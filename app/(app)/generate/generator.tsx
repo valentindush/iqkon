@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { ExportModal } from '@/components/export-modal';
+import { SvgEditorModal } from '@/components/svg-editor/svg-editor-modal';
 
 interface GeneratorProps {
   balance: number;
@@ -82,6 +83,7 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [generationId, setGenerationId] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
 
   // Form state — kept so Regenerate can replay them
   const [appName, setAppName] = useState('');
@@ -380,6 +382,14 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
                     variant="outline"
                     size="sm"
                     className="w-full h-9 text-xs border-zinc-200 hover:bg-zinc-50"
+                    onClick={() => setEditorOpen(true)}
+                  >
+                    Edit colors…
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full h-9 text-xs border-zinc-200 hover:bg-zinc-50"
                     onClick={() => setExportOpen(true)}
                   >
                     Export all formats…
@@ -406,6 +416,16 @@ export function Generator({ balance: initialBalance }: GeneratorProps) {
               variationId={selectedId}
               appName={appName}
               svgUrl={selectedVariation?.svgPublicUrl ?? ''}
+            />
+          )}
+          {editorOpen && generationId && selectedVariation && (
+            <SvgEditorModal
+              open
+              onClose={() => setEditorOpen(false)}
+              generationId={generationId}
+              variationId={selectedVariation.id}
+              appName={appName}
+              svgPublicUrl={selectedVariation.svgPublicUrl}
             />
           )}
         </div>

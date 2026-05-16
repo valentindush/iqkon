@@ -78,9 +78,8 @@ export function AppSidebar({ user, balance }: AppSidebarProps) {
 
       {/* Mobile: top bar + sheet */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 h-14 border-b border-border bg-background/90 backdrop-blur-md flex items-center justify-between px-4">
-        <Link href="/generate" className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-md bg-[#f26419] flex items-center justify-center text-white text-[10px] font-bold">iq</span>
-          <span className="text-sm font-semibold text-foreground">iqkon</span>
+        <Link href="/generate" className="flex items-center">
+          <img src="/favicon.svg" alt="iqkon" className="h-8 w-auto" />
         </Link>
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger className="w-8 h-8 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-secondary transition-colors">
@@ -126,9 +125,8 @@ function SidebarContent({
     <div className="flex flex-col h-full py-4">
       {/* Logo */}
       <div className="px-4 pb-4 mb-2">
-        <Link href="/generate" onClick={onNavigate} className="flex items-center gap-2 group">
-          <span className="w-7 h-7 rounded-lg bg-[#f26419] flex items-center justify-center text-white text-xs font-bold">iq</span>
-          <span className="text-sm font-semibold text-foreground group-hover:text-foreground/70 transition-colors">iqkon</span>
+        <Link href="/generate" onClick={onNavigate} className="flex items-center group">
+          <img src="/favicon.svg" alt="iqkon" className="h-8 w-auto" />
         </Link>
       </div>
 

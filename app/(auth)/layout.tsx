@@ -5,13 +5,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <div className="min-h-dvh grid lg:grid-cols-2">
       {/* Left panel — brand side */}
       <div className="hidden lg:flex flex-col justify-between bg-[oklch(0.13_0.025_42)] p-12 text-white">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="w-7 h-7 rounded-lg bg-[#f26419] flex items-center justify-center text-white text-xs font-bold tracking-tight">
-            iq
-          </span>
-          <span className="text-sm font-semibold text-white/90 group-hover:text-white transition-colors">
-            iqkon
-          </span>
+        <Link href="/" className="flex items-center group">
+          <img src="/favicon.svg" alt="iqkon" className="h-24 w-auto brightness-0 invert" />
         </Link>
 
         <div className="space-y-6">

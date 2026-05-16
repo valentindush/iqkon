@@ -15,6 +15,7 @@ interface ExportModalProps {
   variationId: string;
   appName: string;
   svgUrl: string;
+  svgOverride?: string;
 }
 
 const PLATFORMS: { id: Platform; label: string; description: string }[] = [
@@ -31,6 +32,7 @@ export function ExportModal({
   variationId,
   appName,
   svgUrl,
+  svgOverride,
 }: ExportModalProps) {
   const [selected, setSelected] = useState<Platform[]>(['ios', 'android', 'web', 'windows']);
   const [loading, setLoading] = useState(false);
@@ -47,7 +49,7 @@ export function ExportModal({
       return;
     }
     setLoading(true);
-    const result: ExportActionResult = await exportAction(generationId, variationId, selected);
+    const result: ExportActionResult = await exportAction(generationId, variationId, selected, svgOverride);
     setLoading(false);
 
     if (!result.ok) {

@@ -14,7 +14,8 @@ export type ExportActionResult =
 export async function exportAction(
   generationId: string,
   variationId: string,
-  platforms: Platform[] = ['ios', 'android', 'web', 'windows']
+  platforms: Platform[] = ['ios', 'android', 'web', 'windows'],
+  svgOverride?: string
 ): Promise<ExportActionResult> {
   const user = await requireUser();
 
@@ -27,7 +28,7 @@ export async function exportAction(
   if (!variation) return { ok: false, error: 'Variation not found.' };
 
   try {
-    const svg = await fetchFromStorage(variation.svgStoragePath);
+    const svg = svgOverride ?? await fetchFromStorage(variation.svgStoragePath);
 
     const zipBuffer = await exportLogoZip({
       svg,

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ExportModal } from '@/components/export-modal';
+import { SvgEditorModal } from '@/components/svg-editor/svg-editor-modal';
 import type { GenerationVariation } from '@/lib/db/schema';
 
 interface Props {
@@ -28,6 +29,7 @@ export function GenerationDetail({
     selectedVariationId ?? variations[0]?.id ?? null
   );
   const [exportOpen, setExportOpen] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
 
   const selected = variations.find((v) => v.id === selectedId);
 
@@ -108,6 +110,14 @@ export function GenerationDetail({
             </a>
 
             <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setEditorOpen(true)}
+              className="w-full text-xs h-9 border-zinc-200 hover:bg-zinc-50"
+            >
+              Edit colors…
+            </Button>
+            <Button
               size="sm"
               onClick={() => setExportOpen(true)}
               className="w-full text-xs h-9 bg-[#0c0c0e] hover:bg-zinc-800 text-white"
@@ -133,6 +143,16 @@ export function GenerationDetail({
           variationId={selectedId!}
           appName={appName}
           svgUrl={selected.svgPublicUrl}
+        />
+      )}
+      {editorOpen && selected && (
+        <SvgEditorModal
+          open
+          onClose={() => setEditorOpen(false)}
+          generationId={generationId}
+          variationId={selectedId!}
+          appName={appName}
+          svgPublicUrl={selected.svgPublicUrl}
         />
       )}
     </div>
