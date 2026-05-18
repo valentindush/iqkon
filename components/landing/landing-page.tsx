@@ -16,7 +16,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
       <Hero isLoggedIn={isLoggedIn} />
       <Problems />
       <HowItWorks />
-      <Showcase />
+      {/* <Showcase /> */}
       <Pricing isLoggedIn={isLoggedIn} />
       <FAQ />
       <Footer />

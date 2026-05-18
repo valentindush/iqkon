@@ -247,7 +247,7 @@ function getTypePrompt(logoType: string, appName: string, description: string): 
 
     abstract_mark:
       `A non-representational geometric form for "${appName}" — ${description}. ` +
-      `Pure shape: built from 2–4 polygons or curved segments. ` +
+      `Pure shape: built from 2-4 polygons or curved segments. ` +
       `Feels intentional and balanced, not randomly generated.`,
 
     pictorial_mark:
